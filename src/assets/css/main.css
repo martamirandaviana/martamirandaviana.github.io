@@ -1161,6 +1161,7 @@
   .research-thumbnail-slide[data-thumbnail-key="publico-anniversary-cooperatives"] img { object-position: left center; }
   .research-thumbnail-slide[data-thumbnail-key="housing-conference"] img { object-position: center 72%; }
   .research-thumbnail-slide[data-thumbnail-key="eurau-conference"] img { object-position: center bottom; }
+  .research-thumbnail-slide[data-thumbnail-key="democracy-begins-at-home"] img,
   .research-thumbnail-slide[data-thumbnail-key="affordable-housing-policy-assembly"] img,
   #conferences .research-topic-cover img { object-position: left center; }
   .research-thumbnail-slide[data-thumbnail-key="european-affordable-housing-plan"] img { object-position: left center; }

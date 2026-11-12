@@ -99,6 +99,15 @@ teaching:
     dates: January–August 2026
     programme: CTeSP Intelligent and Sustainable Construction
 conferences:
+  - id: democracy-begins-at-home
+    year: 2026
+    kind: Webinar
+    title: Democracy begins at home
+    venue: Online
+    organizer: ECOLISE
+    role: Attended
+    date: 12 November 2026
+    note: 10:00–11:30 CET (Brussels).
   - id: affordable-housing-policy-assembly
     year: 2026
     kind: Online seminar
@@ -169,6 +178,9 @@ themes:
     description: Conference presentations and contributions to architectural and housing research.
     thumbnail:
       slides:
+        - key: democracy-begins-at-home
+          image: /assets/research/ecolise-democracy-begins-at-home.jpg
+          alt: ECOLISE webinar banner for “Democracy begins at home”, dated 12 November, with a black-and-white city photograph and partner logos.
         - key: affordable-housing-policy-assembly
           image: /assets/research/european-policy-assembly.png
           alt: Blue banner for the European Policy Assembly on Affordable Housing, with its speakers, housing photographs and European Union funding credit.
