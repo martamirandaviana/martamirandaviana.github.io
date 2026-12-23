@@ -22,8 +22,15 @@ export function initResearchTopics() {
         const cover = document.createElement("span");
         cover.className = "research-topic-cover";
         cover.setAttribute("aria-hidden", "true");
-        const picture = item.figure.querySelector("picture").cloneNode(true);
-        picture.querySelector("img").alt = "";
+        const firstPicture = item.figure.querySelector("picture");
+        const picture = firstPicture.cloneNode(true);
+        const image = picture.querySelector("img");
+        image.alt = "";
+        const title = firstPicture.parentElement.dataset.mobileCoverTitle;
+        if (title) {
+          cover.dataset.title = title;
+          image.loading = "eager";
+        }
         cover.append(picture);
         const arrow = document.createElement("span");
         arrow.className = "research-topic-arrow";

@@ -52,6 +52,19 @@ publications:
     pdf: /assets/research/papers/publico-2026-anniversary-cooperatives.pdf
     url: https://www.publico.pt/2026/03/05/economia/noticia/pessimismo-engano-cooperativas-renascem-resistem-2166467
     url_label: Read at PUBLICO
+  - id: jornal-de-noticias-cooperativa-centenary
+    year: 2026
+    kind: Press contribution
+    title: '“O Problema da Habitação” anda há cem anos a tentar contribuir para uma solução'
+    title_lang: pt
+    authors: Augusto Correia
+    contribution: Expert commentary by Marta Maçães Viana
+    venue: Jornal de Notícias
+    detail: 20 December 2026 · p. 8 · Edition directed by Rafael Barbosa
+    language: Portuguese
+    theme: housing
+    summary: A report on the centenary of the Porto housing cooperative O Problema da Habitação. Marta Maçães Viana comments on the development of cooperative housing in Portugal before and after 25 April 1974.
+    citation: 'Correia, Augusto. “«O Problema da Habitação» anda há cem anos a tentar contribuir para uma solução.” Jornal de Notícias, 20 December 2026, p. 8. Edition directed by Rafael Barbosa. Expert commentary by Marta Maçães Viana.'
   - id: full-scale-thesis
     year: 2022
     kind: Master’s thesis
@@ -193,7 +206,8 @@ themes:
       slides:
         - key: cooperativa-centenary
           image: /assets/research/cooperativa-centenary-poster.png
-          alt: Black poster for the opening of the centenary of Cooperativa O Problema da Habitação, with its embroidered emblem and the titles of the two talks.
+          mobile_cover_title: Abertura do Centenário
+          alt: Black poster for the opening of the centenary of Cooperativa O Problema da Habitação, listing the two talks by Victor Reis and Marta Maçães Viana.
         - key: democracy-begins-at-home
           image: /assets/research/ecolise-democracy-begins-at-home.jpg
           alt: ECOLISE webinar banner for “Democracy begins at home”, dated 12 November, with a black-and-white city photograph and partner logos.

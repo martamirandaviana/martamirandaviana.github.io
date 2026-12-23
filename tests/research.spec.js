@@ -46,6 +46,18 @@ test("phone topics start collapsed, use equal covers and open with the keyboard"
     await page.keyboard.press("Space");
     await expect(topic).not.toHaveAttribute("open");
   }
+  const conferences = page.locator("#conferences .research-topic-details");
+  const posterCover = conferences.locator(".research-topic-cover");
+  await expect(posterCover).toHaveAttribute("data-title", "Abertura do Centenário");
+  expect(await posterCover.evaluate(cover => getComputedStyle(cover, "::before").content)).toBe('"Abertura do Centenário"');
+  await expect(posterCover.locator("img")).toBeHidden();
+  await conferences.locator(":scope > summary").click();
+  const poster = posterCover.locator("img");
+  await expect(poster).toHaveAttribute("loading", "eager");
+  await expect.poll(() => poster.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  const posterSize = await poster.boundingBox();
+  expect(posterSize.width).toBeGreaterThan(300);
+  expect(posterSize.width / posterSize.height).toBeCloseTo(3, 1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
 
@@ -173,7 +185,11 @@ test("About lists the same publications, conferences and teaching as Research", 
   const research = YAML.parse(fs.readFileSync("src/_data/research.yml", "utf8"));
   await page.goto("/about/");
   const cv = page.locator(".cv");
-  for (const record of research.publications) await expect(cv.getByRole("link", { name: record.title, exact: true })).toHaveCount(1);
+  for (const record of research.publications) {
+    const entry = cv.locator(".cv__entry").filter({ hasText: record.title });
+    await expect(entry).toHaveCount(1);
+    await expect(entry.getByRole("link", { name: record.title, exact: true })).toHaveCount(record.pdf || record.url ? 1 : 0);
+  }
   for (const conference of research.conferences) await expect(cv).toContainText(conference.title);
   for (const position of research.teaching) {
     await expect(cv.locator(".cv__entry").filter({ hasText: position.course })).toHaveCount(1);

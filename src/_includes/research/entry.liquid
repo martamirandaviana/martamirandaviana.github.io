@@ -1,7 +1,8 @@
 <article class="research-entry" data-thumbnail-key="{{ publication.id | escape }}">
   <p class="research-kind">{{ publication.kind | escape }}{% if show_year and publication.year %} · {{ publication.year | escape }}{% endif %}</p>
   <h3 class="research-entry__title"{% if publication.title_lang %} lang="{{ publication.title_lang | escape }}"{% endif %}>
-    <a href="{{ publication.pdf | default: publication.url | escape }}">{{ publication.title | escape }}</a>
+    {% assign publication_link = publication.pdf | default: publication.url %}
+    {% if publication_link %}<a href="{{ publication_link | escape }}">{{ publication.title | escape }}</a>{% else %}{{ publication.title | escape }}{% endif %}
   </h3>
   {% if publication.authors %}<p class="research-authors">{{ publication.authors | escape }}</p>{% endif %}
   {% if publication.contribution %}<p class="research-authors">{{ publication.contribution | escape }}</p>{% endif %}

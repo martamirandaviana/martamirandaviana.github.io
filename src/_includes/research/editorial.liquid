@@ -12,7 +12,7 @@
       <figure class="research-feature-visual">
         <img src="{{ publication.image | escape }}" width="988" height="1400" alt="{{ publication.image_alt | escape }}" loading="lazy">
       </figure>
-      {% else %}
+      {% elsif publication.quote %}
       <div class="research-feature-quote">
         <p class="research-quote-source">PUBLICO · OPINIÃO</p>
         <blockquote lang="pt">“{{ publication.quote | escape }}”</blockquote>
@@ -20,9 +20,14 @@
       </div>
       {% endif %}
       <p class="research-kind">{{ publication.kind | escape }}</p>
-      <h3 class="research-entry__title"{% if publication.title_lang %} lang="{{ publication.title_lang | escape }}"{% endif %}><a href="{{ publication.pdf | escape }}">{{ publication.title | escape }}</a></h3>
+      <h3 class="research-entry__title"{% if publication.title_lang %} lang="{{ publication.title_lang | escape }}"{% endif %}>
+        {% assign publication_link = publication.pdf | default: publication.url %}
+        {% if publication_link %}<a href="{{ publication_link | escape }}">{{ publication.title | escape }}</a>{% else %}{{ publication.title | escape }}{% endif %}
+      </h3>
       <p class="research-authors">{{ publication.authors | escape }}</p>
+      {% if publication.contribution %}<p class="research-authors">{{ publication.contribution | escape }}</p>{% endif %}
       <p class="research-venue">{{ publication.venue | escape }}</p>
+      {% if publication.contribution and publication.detail %}<p class="research-meta">{{ publication.detail | escape }}</p>{% endif %}
       <p class="research-feature-summary">{{ publication.summary | escape }}</p>
       {% include "research/actions.liquid" %}
     </article>

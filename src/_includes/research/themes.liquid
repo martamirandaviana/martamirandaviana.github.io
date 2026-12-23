@@ -16,7 +16,7 @@
         <div class="research-theme-visual{% if theme.thumbnail.slides %} research-theme-visual--carousel{% endif %}"{% if theme.thumbnail.slides %} data-research-carousel{% endif %}>
           {% if theme.thumbnail.slides %}
           {% for slide in theme.thumbnail.slides %}
-          <div class="research-thumbnail-slide{% if forloop.first %} is-active{% endif %}" data-thumbnail-key="{{ slide.key | escape }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+          <div class="research-thumbnail-slide{% if forloop.first %} is-active{% endif %}" data-thumbnail-key="{{ slide.key | escape }}"{% if slide.mobile_cover_title %} data-mobile-cover-title="{{ slide.mobile_cover_title | escape }}"{% endif %}{% unless forloop.first %} aria-hidden="true"{% endunless %}>
             {% if slide.original %}
             <picture><img src="{{ slide.image | escape }}" alt="{{ slide.alt | escape }}" loading="lazy" decoding="async"></picture>
             {% else %}
