@@ -99,6 +99,19 @@ teaching:
     dates: January–August 2026
     programme: CTeSP Intelligent and Sustainable Construction
 conferences:
+  - id: cooperativa-centenary
+    year: 2026
+    title: "Centenário da Cooperativa «O Problema da Habitação» — Conferências de abertura"
+    title_lang: pt
+    url: https://sigarra.up.pt/faup/pt/noticias_geral.ver_noticia?P_NR=97046
+    url_label: FAUP event programme
+    venue: Sala Plana · Faculty of Architecture, University of Porto
+    organizer: Cooperativa «O Problema da Habitação», FAUP and IHRU
+    role: Speaker
+    date: 21 December 2026
+    work: Cooperativas de Habitação. Um modelo não especulativo
+    work_lang: pt
+    authors: Marta Maçães Viana
   - id: democracy-begins-at-home
     year: 2026
     kind: Webinar
@@ -178,6 +191,9 @@ themes:
     description: Conference presentations and contributions to architectural and housing research.
     thumbnail:
       slides:
+        - key: cooperativa-centenary
+          image: /assets/research/cooperativa-centenary-poster.png
+          alt: Black poster for the opening of the centenary of Cooperativa O Problema da Habitação, with its embroidered emblem and the titles of the two talks.
         - key: democracy-begins-at-home
           image: /assets/research/ecolise-democracy-begins-at-home.jpg
           alt: ECOLISE webinar banner for “Democracy begins at home”, dated 12 November, with a black-and-white city photograph and partner logos.
