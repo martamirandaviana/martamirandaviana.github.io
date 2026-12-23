@@ -197,7 +197,11 @@ themes:
         - key: publico-anniversary-cooperatives
           image: /assets/research/publico-36-anniversary-cover.png
           alt: PUBLICO’s 36th-anniversary front page dated 5 March 2026, with colourful drawings of houses by schoolchildren.
-      caption: EURAU 2026 · PUBLICO
+        - key: jornal-de-noticias-cooperativa-centenary
+          image: /assets/research/jornal-de-noticias-centenary.jpg
+          sizes: 455px
+          alt: Headline of Augusto Correia’s Jornal de Notícias article on the centenary of O Problema da Habitação.
+      caption: EURAU 2026 · PUBLICO · Jornal de Notícias
   - id: conferences
     number: "02"
     title: Conferences

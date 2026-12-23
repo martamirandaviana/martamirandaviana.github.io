@@ -20,7 +20,8 @@
             {% if slide.original %}
             <picture><img src="{{ slide.image | escape }}" alt="{{ slide.alt | escape }}" loading="lazy" decoding="async"></picture>
             {% else %}
-            {% picture slide.image, slide.alt, "(min-width: 48em) 312px, calc(100vw - 32px)", "card" %}
+            {% assign slide_sizes = slide.sizes | default: "(min-width: 48em) 312px, calc(100vw - 32px)" %}
+            {% picture slide.image, slide.alt, slide_sizes, "card" %}
             {% endif %}
           </div>
           {% endfor %}

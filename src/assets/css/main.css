@@ -1159,6 +1159,7 @@
   .research-thumbnail-slide[data-thumbnail-key="cooperative-housing"] img { object-position: center bottom; }
   .research-thumbnail-slide[data-thumbnail-key="publico-cooperatives"] img { object-position: center top; }
   .research-thumbnail-slide[data-thumbnail-key="publico-anniversary-cooperatives"] img { object-position: left center; }
+  .research-thumbnail-slide[data-thumbnail-key="jornal-de-noticias-cooperativa-centenary"] img { width: 145%; max-width: none; height: auto; }
   .research-thumbnail-slide[data-thumbnail-key="housing-conference"] img { object-position: center 72%; }
   .research-thumbnail-slide[data-thumbnail-key="eurau-conference"] img { object-position: center bottom; }
   .research-thumbnail-slide[data-thumbnail-key="democracy-begins-at-home"] img,

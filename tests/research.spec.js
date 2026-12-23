@@ -126,8 +126,15 @@ test("Theme thumbnails fill equal landscape frames at narrow widths", async ({ p
       expect(await image.evaluate(img => getComputedStyle(img).objectFit)).toBe("cover");
       const bounds = await image.boundingBox();
       expect(bounds.x).toBeGreaterThanOrEqual(frame.x);
-      expect(bounds.x + bounds.width).toBeLessThanOrEqual(frame.x + frame.width + 1);
-      expect(bounds.y + bounds.height).toBeLessThanOrEqual(frame.y + frame.height + 1);
+      if (slide.key === "jornal-de-noticias-cooperativa-centenary") {
+        expect(bounds.x).toBeCloseTo(frame.x, 0);
+        expect(bounds.y).toBeCloseTo(frame.y, 0);
+        expect(bounds.width / frame.width).toBeCloseTo(1.45, 1);
+        await expect(carousel).toHaveCSS("overflow", "hidden");
+      } else {
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(frame.x + frame.width + 1);
+        expect(bounds.y + bounds.height).toBeLessThanOrEqual(frame.y + frame.height + 1);
+      }
       await carousel.getByRole("button", { name: /Show next/ }).click();
     }
     expect(frame.x + frame.width).toBeLessThanOrEqual(width);
@@ -148,6 +155,7 @@ test("the housing image follows the article under the pointer or keyboard focus"
   await expect(active).toHaveAttribute("data-thumbnail-key", "publico-cooperatives");
   const ivaOffset = await offset();
   expect(ivaOffset).toBeGreaterThan(100);
+  await page.mouse.move(0, 0);
   await housing.locator('.research-entry[data-thumbnail-key="cooperative-housing"] h3 a').focus();
   await expect(active).toHaveAttribute("data-thumbnail-key", "cooperative-housing");
   expect(await offset()).toBe(0);
@@ -156,6 +164,8 @@ test("the housing image follows the article under the pointer or keyboard focus"
   await housing.locator('.research-entry[data-thumbnail-key="publico-anniversary-cooperatives"] h3 a').focus();
   await expect(active).toHaveAttribute("data-thumbnail-key", "publico-anniversary-cooperatives");
   expect(await offset()).toBeGreaterThan(ivaOffset);
+  await housing.locator('.research-entry[data-thumbnail-key="jornal-de-noticias-cooperativa-centenary"]').hover();
+  await expect(active).toHaveAttribute("data-thumbnail-key", "jornal-de-noticias-cooperativa-centenary");
 });
 
 test("the desktop conference carousel starts paused on the horizontal centenary poster", async ({ page }) => {
