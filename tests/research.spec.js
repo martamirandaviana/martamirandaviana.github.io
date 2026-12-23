@@ -76,7 +76,13 @@ test("phone topic links open the right section and resizing restores the wide la
     await expect(theme.locator(".research-theme-entries")).toBeVisible();
     const image = await theme.locator(".research-theme-visual").boundingBox();
     const text = await theme.locator(".research-theme-entries").boundingBox();
-    expect(Math.abs(image.y - text.y)).toBeLessThanOrEqual(1);
+    expect(image.x + image.width).toBeLessThan(text.x);
+    if (await theme.locator("[data-research-carousel]").count()) {
+      expect(image.y).toBeGreaterThanOrEqual(text.y - 1);
+      expect(image.y + image.height).toBeLessThanOrEqual(text.y + text.height + 1);
+    } else {
+      expect(Math.abs(image.y - text.y)).toBeLessThanOrEqual(1);
+    }
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".research-topic-details")).toHaveCount(5);
@@ -129,21 +135,42 @@ test("Theme thumbnails fill equal landscape frames at narrow widths", async ({ p
   }
 });
 
-test("hovering or focusing a housing article selects its matching image", async ({ page }) => {
+test("the housing image follows the article under the pointer or keyboard focus", async ({ page }) => {
   await useWideThumbnails(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/research/");
   const housing = page.locator("#housing");
+  const figure = housing.locator(".research-theme-thumbnail");
+  const offset = () => figure.evaluate(element => parseFloat(element.style.getPropertyValue("--research-visual-offset")));
   const active = housing.locator(".research-thumbnail-slide.is-active");
   const iva = housing.locator('.research-entry[data-thumbnail-key="publico-cooperatives"]');
   await iva.hover();
   await expect(active).toHaveAttribute("data-thumbnail-key", "publico-cooperatives");
+  const ivaOffset = await offset();
+  expect(ivaOffset).toBeGreaterThan(100);
   await housing.locator('.research-entry[data-thumbnail-key="cooperative-housing"] h3 a').focus();
   await expect(active).toHaveAttribute("data-thumbnail-key", "cooperative-housing");
+  expect(await offset()).toBe(0);
   await iva.locator("h3 a").focus();
   await expect(active).toHaveAttribute("data-thumbnail-key", "publico-cooperatives");
   await housing.locator('.research-entry[data-thumbnail-key="publico-anniversary-cooperatives"] h3 a').focus();
   await expect(active).toHaveAttribute("data-thumbnail-key", "publico-anniversary-cooperatives");
+  expect(await offset()).toBeGreaterThan(ivaOffset);
+});
+
+test("the desktop conference carousel starts paused on the horizontal centenary poster", async ({ page }) => {
+  await useWideThumbnails(page);
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/research/#conferences");
+  const conferences = page.locator("#conferences");
+  const poster = conferences.locator(".research-thumbnail-slide.is-active img");
+  await expect(conferences.getByRole("button", { name: "Play Conferences images" })).toHaveAttribute("aria-pressed", "true");
+  await page.clock.fastForward(7000);
+  await expect(poster).toHaveAttribute("alt", /Marta Maçães Viana/);
+  const size = await poster.boundingBox();
+  expect(size.width / size.height).toBeCloseTo(1.5, 1);
+  expect(await poster.evaluate(image => getComputedStyle(image).objectPosition)).toBe("50% 59%");
 });
 
 test("thumbnail images crossfade automatically and can be paused", async ({ page }) => {

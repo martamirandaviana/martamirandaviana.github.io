@@ -62,6 +62,8 @@ export function initResearchThumbnails() {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   document.querySelectorAll("[data-research-carousel]").forEach(frame => {
     const theme = frame.closest(".research-theme");
+    const figure = frame.closest(".research-theme-thumbnail");
+    const entries = theme.querySelector(".research-theme-entries");
     const slides = [...frame.querySelectorAll(".research-thumbnail-slide")];
     const next = frame.querySelector(".research-thumbnail-next");
     const pause = frame.querySelector(".research-thumbnail-pause");
@@ -71,7 +73,9 @@ export function initResearchThumbnails() {
     let visible = false;
     let hovered = false;
     let focused = false;
-    let userPaused = motion.matches;
+    const startsPaused = frame.dataset.autoplay === "false";
+    let userPaused = motion.matches || startsPaused;
+    let selectedEntry;
     let lastSwipe = 0;
     const label = theme.querySelector("h2").textContent;
 
@@ -92,16 +96,34 @@ export function initResearchThumbnails() {
       });
       update();
     }
+    function positionThumbnail() {
+      const list = entries.getBoundingClientRect();
+      const preferredOffset = selectedEntry ? selectedEntry.getBoundingClientRect().top - list.top : 0;
+      const offset = Math.max(0, Math.min(preferredOffset, list.height - figure.offsetHeight));
+      figure.style.setProperty("--research-visual-offset", `${offset}px`);
+    }
     function selectEntry(entry) {
-      const index = slides.findIndex(slide => slide.dataset.thumbnailKey === entry?.dataset.thumbnailKey);
+      if (!entry) return;
+      selectedEntry = entry;
+      positionThumbnail();
+      const index = slides.findIndex(slide => slide.dataset.thumbnailKey === entry.dataset.thumbnailKey);
       if (index >= 0) show(index);
+    }
+    function resetThumbnail() {
+      selectedEntry = undefined;
+      positionThumbnail();
+      if (startsPaused && userPaused) show(0);
     }
     theme.addEventListener("pointerenter", event => {
       if (event.pointerType === "touch") return;
       hovered = true;
       update();
     });
-    theme.addEventListener("pointerleave", () => { hovered = false; update(); });
+    theme.addEventListener("pointerleave", () => {
+      hovered = false;
+      if (!focused) resetThumbnail();
+      update();
+    });
     theme.querySelectorAll(".research-entry").forEach(entry => {
       entry.addEventListener("pointerenter", event => {
         if (event.pointerType !== "touch") selectEntry(entry);
@@ -113,7 +135,11 @@ export function initResearchThumbnails() {
       update();
     });
     theme.addEventListener("focusout", event => {
-      if (!theme.contains(event.relatedTarget)) { focused = false; update(); }
+      if (!theme.contains(event.relatedTarget)) {
+        focused = false;
+        if (!hovered) resetThumbnail();
+        update();
+      }
     });
     next.addEventListener("click", () => {
       if (Date.now() - lastSwipe >= 500) show(current + 1);
@@ -139,7 +165,10 @@ export function initResearchThumbnails() {
     }, { passive: true });
     frame.addEventListener("touchcancel", () => { startX = undefined; });
     document.addEventListener("visibilitychange", update);
-    motion.addEventListener("change", () => { userPaused = motion.matches; update(); });
+    motion.addEventListener("change", () => { userPaused = motion.matches || startsPaused; update(); });
+    const resize = new ResizeObserver(positionThumbnail);
+    resize.observe(entries);
+    resize.observe(figure);
     new IntersectionObserver(entries => {
       visible = entries[0].isIntersecting;
       update();

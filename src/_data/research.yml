@@ -203,6 +203,7 @@ themes:
     title: Conferences
     description: Conference presentations and contributions to architectural and housing research.
     thumbnail:
+      autoplay: false
       slides:
         - key: cooperativa-centenary
           image: /assets/research/cooperativa-centenary-poster.png
