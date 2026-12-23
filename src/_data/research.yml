@@ -201,7 +201,7 @@ themes:
           image: /assets/research/jornal-de-noticias-centenary.jpg
           sizes: 455px
           alt: Headline of Augusto Correia’s Jornal de Notícias article on the centenary of O Problema da Habitação.
-      caption: EURAU 2026 · PUBLICO · Jornal de Notícias
+      caption: Publications
   - id: conferences
     number: "02"
     title: Conferences
